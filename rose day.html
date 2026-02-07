@@ -1,0 +1,379 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day - Celebrate Love with Roses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+        
+        .rose-gradient {
+            background: linear-gradient(135deg, #ff6b9d, #feca57, #ff9ff3);
+        }
+        
+        .petal {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #ff6b9d, #ff4757);
+            border-radius: 0 100% 0 100%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .rose-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .rose-card:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.3);
+        }
+        
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #ff6b9d; }
+            to { box-shadow: 0 0 20px #ff6b9d, 0 0 30px #ff6b9d; }
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #ff6b9d, #ff4757);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .heart {
+            display: inline-block;
+            color: #ff4757;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-red-50">
+    <!-- Falling Petals Animation -->
+    <div id="petals-container" class="fixed inset-0 pointer-events-none z-10"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-sm shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🌹</span>
+                    <h1 class="text-2xl font-bold gradient-text">Rose Day</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-gray-700 hover:text-pink-500 transition">Home</a>
+                    <a href="#meanings" class="text-gray-700 hover:text-pink-500 transition">Rose Meanings</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-pink-500 transition">Gallery</a>
+                    <a href="#send" class="text-gray-700 hover:text-pink-500 transition">Send Rose</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="text-center max-w-4xl">
+            <div class="float-animation inline-block mb-8">
+                <span class="text-8xl">🌹</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-shadow">
+                <span class="gradient-text">Happy Rose Day</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-700 mb-8">
+                February 7th - A Day to Express Love with Roses
+            </p>
+            <p class="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
+                Celebrate the beginning of Valentine's Week by sharing beautiful roses with your loved ones. 
+                Each color tells a unique story of love, friendship, and admiration.
+            </p>
+            <button onclick="scrollToSection('meanings')" class="rose-gradient text-white px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition transform glow">
+                Explore Rose Meanings <span class="heart">❤️</span>
+            </button>
+        </div>
+    </section>
+    
+    <!-- Rose Meanings Section -->
+    <section id="meanings" class="py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
+                <span class="gradient-text">Language of Roses</span>
+            </h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Every color has a special meaning</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="rose-card bg-white rounded-2xl shadow-xl p-6">
+                    <div class="text-5xl mb-4">🌹</div>
+                    <h3 class="text-2xl font-bold text-red-600 mb-3">Red Rose</h3>
+                    <p class="text-gray-600">Deep love, passion, and romance. The ultimate symbol of true love.</p>
+                </div>
+                
+                <div class="rose-card bg-white rounded-2xl shadow-xl p-6">
+                    <div class="text-5xl mb-4">🏵️</div>
+                    <h3 class="text-2xl font-bold text-pink-600 mb-3">Pink Rose</h3>
+                    <p class="text-gray-600">Gratitude, grace, admiration, and joy. Perfect for appreciation.</p>
+                </div>
+                
+                <div class="rose-card bg-white rounded-2xl shadow-xl p-6">
+                    <div class="text-5xl mb-4">⚪</div>
+                    <h3 class="text-2xl font-bold text-gray-700 mb-3">White Rose</h3>
+                    <p class="text-gray-600">Purity, innocence, new beginnings, and eternal love.</p>
+                </div>
+                
+                <div class="rose-card bg-white rounded-2xl shadow-xl p-6">
+                    <div class="text-5xl mb-4">🟡</div>
+                    <h3 class="text-2xl font-bold text-yellow-600 mb-3">Yellow Rose</h3>
+                    <p class="text-gray-600">Friendship, warmth, joy, and caring. Celebrate platonic love.</p>
+                </div>
+                
+                <div class="rose-card bg-white rounded-2xl shadow-xl p-6">
+                    <div class="text-5xl mb-4">🟠</div>
+                    <h3 class="text-2xl font-bold text-orange-600 mb-3">Orange Rose</h3>
+                    <p class="text-gray-600">Enthusiasm, passion, desire, and fascination. Energy and excitement.</p>
+                </div>
+                
+                <div class="rose-card bg-white rounded-2xl shadow-xl p-6">
+                    <div class="text-5xl mb-4">🟣</div>
+                    <h3 class="text-2xl font-bold text-purple-600 mb-3">Lavender Rose</h3>
+                    <p class="text-gray-600">Enchantment, love at first sight, and wonder. Magical feelings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 px-4 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
+                <span class="gradient-text">Rose Gallery</span>
+            </h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Beautiful moments captured in petals</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="pulse-animation bg-gradient-to-br from-red-200 to-red-400 h-48 rounded-2xl flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">🌹</div>
+                <div class="pulse-animation bg-gradient-to-br from-pink-200 to-pink-400 h-48 rounded-2xl flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">🌷</div>
+                <div class="pulse-animation bg-gradient-to-br from-yellow-200 to-yellow-400 h-48 rounded-2xl flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">🌻</div>
+                <div class="pulse-animation bg-gradient-to-br from-purple-200 to-purple-400 h-48 rounded-2xl flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">🌺</div>
+                <div class="pulse-animation bg-gradient-to-br from-orange-200 to-orange-400 h-48 rounded-2xl flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">🥀</div>
+                <div class="pulse-animation bg-gradient-to-br from-indigo-200 to-indigo-400 h-48 rounded-2xl flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">💐</div>
+                <div class="pulse-animation bg-gradient-to-br from-green-200 to-green-400 h-48 rounded-2xl flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">🌿</div>
+                <div class="pulse-animation bg-gradient-to-br from-red-300 to-pink-400 h-48 rounded-2xl flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">🏵️</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Send Virtual Rose Section -->
+    <section id="send" class="py-20 px-4">
+        <div class="container mx-auto max-w-2xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
+                <span class="gradient-text">Send a Virtual Rose</span>
+            </h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Share your feelings with someone special</p>
+            
+            <div class="bg-white rounded-3xl shadow-2xl p-8">
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">To:</label>
+                    <input type="text" id="recipient" placeholder="Enter recipient's name" class="w-full px-4 py-3 border-2 border-pink-200 rounded-lg focus:outline-none focus:border-pink-400 transition">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Choose a Rose:</label>
+                    <div class="flex justify-around flex-wrap gap-2">
+                        <button onclick="selectRose('🌹', 'Red')" class="rose-option text-4xl p-3 rounded-lg hover:bg-pink-100 transition">🌹</button>
+                        <button onclick="selectRose('🏵️', 'Pink')" class="rose-option text-4xl p-3 rounded-lg hover:bg-pink-100 transition">🏵️</button>
+                        <button onclick="selectRose('⚪', 'White')" class="rose-option text-4xl p-3 rounded-lg hover:bg-pink-100 transition">⚪</button>
+                        <button onclick="selectRose('🟡', 'Yellow')" class="rose-option text-4xl p-3 rounded-lg hover:bg-pink-100 transition">🟡</button>
+                        <button onclick="selectRose('🟠', 'Orange')" class="rose-option text-4xl p-3 rounded-lg hover:bg-pink-100 transition">🟠</button>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Message:</label>
+                    <textarea id="message" placeholder="Write your heartfelt message..." rows="4" class="w-full px-4 py-3 border-2 border-pink-200 rounded-lg focus:outline-none focus:border-pink-400 transition"></textarea>
+                </div>
+                
+                <button onclick="sendRose()" class="w-full rose-gradient text-white px-6 py-4 rounded-full text-lg font-semibold hover:scale-105 transition transform">
+                    Send Rose with Love 💝
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal for Rose Sent -->
+    <div id="modal" class="modal">
+        <div class="bg-white rounded-3xl p-8 max-w-md mx-4 transform scale-0 transition-transform" id="modalContent">
+            <div class="text-center">
+                <div class="text-8xl mb-4 float-animation" id="modalRose">🌹</div>
+                <h3 class="text-2xl font-bold mb-3 gradient-text">Rose Sent Successfully!</h3>
+                <p class="text-gray-600 mb-6" id="modalMessage"></p>
+                <button onclick="closeModal()" class="rose-gradient text-white px-6 py-3 rounded-full font-semibold hover:scale-105 transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-pink-500 to-red-500 text-white py-8 px-4">
+        <div class="container mx-auto text-center">
+            <p class="text-lg mb-4">Made with <span class="heart">❤️</span> for Rose Day</p>
+            <p class="text-sm opacity-90">Spread love, one rose at a time</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Create falling petals
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * window.innerWidth + 'px';
+            petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.3;
+            document.getElementById('petals-container').appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 10000);
+        }
+        
+        setInterval(createPetal, 1000);
+        
+        // Smooth scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Rose selection
+        let selectedRose = '🌹';
+        let selectedColor = 'Red';
+        
+        function selectRose(rose, color) {
+            selectedRose = rose;
+            selectedColor = color;
+            
+            // Update UI
+            document.querySelectorAll('.rose-option').forEach(btn => {
+                btn.classList.remove('bg-pink-200');
+            });
+            event.target.classList.add('bg-pink-200');
+        }
+        
+        // Send rose function
+        function sendRose() {
+            const recipient = document.getElementById('recipient').value;
+            const message = document.getElementById('message').value;
+            
+            if (!recipient || !message) {
+                alert('Please fill in all fields!');
+                return;
+            }
+            
+            // Show modal
+            document.getElementById('modalRose').textContent = selectedRose;
+            document.getElementById('modalMessage').textContent = `Your ${selectedColor} rose has been sent to ${recipient} with your heartfelt message!`;
+            document.getElementById('modal').classList.add('active');
+            
+            setTimeout(() => {
+                document.getElementById('modalContent').style.transform = 'scale(1)';
+            }, 100);
+            
+            // Clear form
+            document.getElementById('recipient').value = '';
+            document.getElementById('message').value = '';
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('modalContent').style.transform = 'scale(0)';
+            setTimeout(() => {
+                document.getElementById('modal').classList.remove('active');
+            }, 300);
+        }
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
